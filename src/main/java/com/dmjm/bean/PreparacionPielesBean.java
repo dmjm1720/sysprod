@@ -186,6 +186,9 @@ public class PreparacionPielesBean implements Serializable {
 
 	private PreparacionPieles observacionesEditar;
 
+	private String lavadoraNumero;
+	private int numOper;
+
 	@PostConstruct
 	public void init() throws SQLException {
 		listarPreparacion = new ArrayList<>();
@@ -241,6 +244,22 @@ public class PreparacionPielesBean implements Serializable {
 		cargarLavadorasChicas();
 
 		observacionesEditar = new PreparacionPieles();
+	}
+
+	public int getNumOper() {
+		return numOper;
+	}
+
+	public void setNumOper(int numOper) {
+		this.numOper = numOper;
+	}
+
+	public String getLavadoraNumero() {
+		return lavadoraNumero;
+	}
+
+	public void setLavadoraNumero(String lavadoraNumero) {
+		this.lavadoraNumero = lavadoraNumero;
 	}
 
 	public PreparacionPieles getObservacionesEditar() {
@@ -825,7 +844,7 @@ public class PreparacionPielesBean implements Serializable {
 		Calendar calendar = Calendar.getInstance();
 		calendar.setTime(new Date()); // tuFechaBase es un Date;
 
-		//Date fecInicio = calendar.getTime();
+		// Date fecInicio = calendar.getTime();
 
 		Calendar calendar1 = Calendar.getInstance();
 		Date horaIni = calendar1.getTime();
@@ -1123,7 +1142,7 @@ public class PreparacionPielesBean implements Serializable {
 				facturasPieles.setTotalFactura(new BigDecimal(this.saldoPrevio));
 
 				facturasPieles.setKilosDisponibles(new BigDecimal(revisarSaldo));
-				facturasPieles.setFechaInicial(buscarFechaPrep(idPrep)); //VALIDAR LA FECHA
+				facturasPieles.setFechaInicial(buscarFechaPrep(idPrep)); // VALIDAR LA FECHA
 				facturasPieles.setPreparacionPieles(prePieles);
 				fDao.guardarFacturasPieles(facturasPieles); // GUARDAR EN LA TABLA FACTURA_PIELES
 
@@ -1153,7 +1172,7 @@ public class PreparacionPielesBean implements Serializable {
 				resumenTraspasos.setOperacionOrigen(folio);
 				resumenTraspasos.setKgCantidad((int) Math.round(cantidadIngresada));
 				resumenTraspasos.setTipo("CARGA INICIAL +");
-				resumenTraspasos.setFechaInicial(buscarFechaPrep(idPrep)); //VALIDAR LA FECHA
+				resumenTraspasos.setFechaInicial(buscarFechaPrep(idPrep)); // VALIDAR LA FECHA
 				resumenTraspasos.setLavadoraGCT(Integer.parseInt(lavadorasOp.getLavadoras().getDescripcion()));
 				resumenTraspasos.setKgCantidadRestante((int) Math.round(cantidadIngresada));
 				resTrasDao.guardarResumenTraspasos(resumenTraspasos);
@@ -1291,7 +1310,7 @@ public class PreparacionPielesBean implements Serializable {
 	// **ACTUALIZAR LAS ETAPAS DEL PROCESO**//
 	@SuppressWarnings("unlikely-arg-type")
 	public void actualizarEtapa(String lavadoraActual) throws ParseException {
-
+		this.lavadoraNumero = lavadoraActual;
 		Calendar calendar = Calendar.getInstance();
 		calendar.setTime(new Date()); // tuFechaBase es un Date;
 
@@ -1315,11 +1334,16 @@ public class PreparacionPielesBean implements Serializable {
 		PreparacionPieles p = new PreparacionPieles();
 		p.setIdPreparacion(etapas.getPreparacionPieles().getIdPreparacion());
 
+		this.numOper = etapas.getPreparacionPieles().getIdPreparacion();
+
 		e.setPreparacionPieles(p);
 		IEtapasDao etapaDao = new EtapasDaoImpl();
 		IEtapasDao etapaHoraFinDao = new EtapasDaoImpl();
 		if (etapas.getEtapa().equals("Carga")) {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
+
+				// PREGUNTA
+				pregunta();
 
 				e.setEtapa("Depilado");
 				if (estadoEtapa(e).getEstado().equals(false)) {
@@ -1985,8 +2009,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales (2)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 2");
@@ -2011,8 +2035,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales (3)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 2");
@@ -2038,8 +2062,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales (3)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 2");
@@ -2065,8 +2089,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales (4)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 2");
@@ -2092,8 +2116,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales (5)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 2");
@@ -2119,8 +2143,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales -1-");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 3");
@@ -2144,8 +2168,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales -2-)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 3");
@@ -2169,8 +2193,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales -3-)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 3");
@@ -2194,8 +2218,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales -4-)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 3");
@@ -2218,8 +2242,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales -5-)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 3");
@@ -2242,8 +2266,8 @@ public class PreparacionPielesBean implements Serializable {
 			if (etapas.getHoraFin() != null && !etapas.getHoraFin().equals("NULL")) {
 				e.setEtapa("Lavadas Finales -6-)");
 				if (estadoEtapa(e).getEstado().equals(false)) {
-					e.setDiaInicio(fecInicio);
-					e.setHoraInicio(horaIni);
+//					e.setDiaInicio(fecInicio);
+//					e.setHoraInicio(horaIni);
 					e.setEstado(true);
 
 					e.setEstadoEtapa("Etapa 3");
@@ -2873,9 +2897,9 @@ public class PreparacionPielesBean implements Serializable {
 				}
 
 				traspasoSilos = new TraspasoSilos();
-				//distribucionKilosSilos = 0;
-				filterUsuario=null;
-				filterOperador=null;
+				// distribucionKilosSilos = 0;
+				filterUsuario = null;
+				filterOperador = null;
 			}
 		}
 
@@ -3284,8 +3308,8 @@ public class PreparacionPielesBean implements Serializable {
 				}
 			}
 		}
-		etapasLavadorasChicas=new Etapas();
-		selectedLavadorasChicas= null;
+		etapasLavadorasChicas = new Etapas();
+		selectedLavadorasChicas = null;
 		listarAsignacionKilosLavadorasChicas = null;
 		IEtapasDao eDao3 = new EtapasDaoImpl();
 		listaDeEtapas3 = eDao3.listaEtapas3(idPrep);
@@ -3497,10 +3521,136 @@ public class PreparacionPielesBean implements Serializable {
 		FacesContext.getCurrentInstance().responseComplete();
 	}
 
+	public void pregunta() {
+		PrimeFaces.current().executeScript("Swal.fire({ " + "  title: '¿Está depilado?', " + "  icon: 'question', "
+				+ "  showCancelButton: true, " + "  confirmButtonText: 'Sí', " + "  cancelButtonText: 'No', "
+				+ "  reverseButtons: true, " + "  allowOutsideClick: false " + "}).then((resultado) => { "
+				+ "  if (resultado.isConfirmed) { " + "    Swal.fire({ "
+				+ "      title: '¿Material preparado (León)?', " + "      icon: 'question', "
+				+ "      showCancelButton: true, " + "      confirmButtonText: 'Sí', "
+				+ "      cancelButtonText: 'No', " + "      reverseButtons: true, " + "      allowOutsideClick: false "
+				+ "    }).then((respuestaMaterial) => { " + "      if (respuestaMaterial.isConfirmed) { "
+				+ "        pasarALavadasFinales(); " + "      } else { " + "        pasarAProcesoEnzimatico(); "
+				+ "      } " + "    }); " + "  } else { " + "    pasarASegundaEtapa(); " + "  } " + "});");
+	}
+
 	public void guardarObservaciones() {
 		IPreparacionPielesDao pDao = new PreparacionDaoImpl();
 		pDao.actualizarPreparcionPieles(observacionesEditar);
 		observacionesEditar = new PreparacionPieles();
+
+	}
+
+	public void pasarAProcesoEnzimatico() {
+		// **ACTUALIZAR EL ESTADO A DISPONIBLE EN LA LAVADORA**//
+		actualizarEtapas(numOper, "Proceso Enzimático");
+
+		// **ACTUALIZAR LA SIGUIENTE ETAPA**//
+		IEtapasDao lDao = new EtapasDaoImpl();
+		lDao.actualizarEstatusPregunta("Proceso Enzimático", numOper, 1);
+
+		// **ACTUALIZAR LA SIGUIENTE ETAPA**//
+		IEtapasDao l1Dao = new EtapasDaoImpl();
+		l1Dao.actualizarEstatusPregunta("Depilado", numOper, 0);
+		
+		// ETAPA 1//
+		IEtapasDao eTDao = new EtapasDaoImpl();
+		listaDeEtapas = eTDao.listaEtapas(idPrep);
+		getListaDeEtapas();
+
+		// ETAPA 2//
+		IEtapasDao eDao2 = new EtapasDaoImpl();
+		listaDeEtapas2 = eDao2.listaEtapas2(idPrep);
+		getListaDeEtapas2();
+
+		// ETAPA 3//
+		IEtapasDao eDao3 = new EtapasDaoImpl();
+		listaDeEtapas3 = eDao3.listaEtapas3(idPrep);
+		getListaDeEtapas3();
+
+		// ETAPA 4//
+		IEtapasDao eDao4 = new EtapasDaoImpl();
+		listaDeEtapas4 = eDao4.listaEtapas3(idPrep);
+		getListaDeEtapas4();
+
+		// ETAPA 5//
+		IEtapasDao eDao5 = new EtapasDaoImpl();
+		listaDeEtapas4 = eDao5.listaEtapas3(idPrep);
+		getListaDeEtapas3();
+
+	}
+
+	public void pasarASegundaEtapa() {
+		// **ACTUALIZAR EL ESTADO A DISPONIBLE EN LA LAVADORA**//
+		actualizarEtapas(numOper, "Depilado");
+
+		// **ACTUALIZAR LA SIGUIENTE ETAPA**//
+		IEtapasDao lDao = new EtapasDaoImpl();
+		lDao.actualizarEstatusPregunta("Depilado", numOper, 1);
+
+		// ETAPA 1//
+		IEtapasDao eTDao = new EtapasDaoImpl();
+		listaDeEtapas = eTDao.listaEtapas(idPrep);
+		getListaDeEtapas();
+
+		// ETAPA 2//
+		IEtapasDao eDao2 = new EtapasDaoImpl();
+		listaDeEtapas2 = eDao2.listaEtapas2(idPrep);
+		getListaDeEtapas2();
+
+		// ETAPA 3//
+		IEtapasDao eDao3 = new EtapasDaoImpl();
+		listaDeEtapas3 = eDao3.listaEtapas3(idPrep);
+		getListaDeEtapas3();
+
+		// ETAPA 4//
+		IEtapasDao eDao4 = new EtapasDaoImpl();
+		listaDeEtapas4 = eDao4.listaEtapas3(idPrep);
+		getListaDeEtapas4();
+
+		// ETAPA 5//
+		IEtapasDao eDao5 = new EtapasDaoImpl();
+		listaDeEtapas4 = eDao5.listaEtapas3(idPrep);
+		getListaDeEtapas3();
+	}
+
+	public void pasarALavadasFinales() {
+
+		// **ACTUALIZAR EL ESTADO A DISPONIBLE EN LA LAVADORA**//
+		actualizarEtapas(numOper, "Lavadas Finales (1)");
+
+		// **ACTUALIZAR LA SIGUIENTE ETAPA**//
+		IEtapasDao lDao = new EtapasDaoImpl();
+		lDao.actualizarEstatusPregunta("Lavadas Finales (1)", numOper, 1);
+
+		// **ACTUALIZAR LA SIGUIENTE ETAPA**//
+		IEtapasDao l1Dao = new EtapasDaoImpl();
+		l1Dao.actualizarEstatusPregunta("Depilado", numOper, 0);
+
+		// ETAPA 1//
+		IEtapasDao eTDao = new EtapasDaoImpl();
+		listaDeEtapas = eTDao.listaEtapas(idPrep);
+		getListaDeEtapas();
+
+		// ETAPA 2//
+		IEtapasDao eDao2 = new EtapasDaoImpl();
+		listaDeEtapas2 = eDao2.listaEtapas2(idPrep);
+		getListaDeEtapas2();
+
+		// ETAPA 3//
+		IEtapasDao eDao3 = new EtapasDaoImpl();
+		listaDeEtapas3 = eDao3.listaEtapas3(idPrep);
+		getListaDeEtapas3();
+
+		// ETAPA 4//
+		IEtapasDao eDao4 = new EtapasDaoImpl();
+		listaDeEtapas4 = eDao4.listaEtapas3(idPrep);
+		getListaDeEtapas4();
+
+		// ETAPA 5//
+		IEtapasDao eDao5 = new EtapasDaoImpl();
+		listaDeEtapas4 = eDao5.listaEtapas3(idPrep);
+		getListaDeEtapas3();
 
 	}
 

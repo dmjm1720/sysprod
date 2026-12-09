@@ -67,6 +67,28 @@
 							</h:panelGrid>
 
 
+							<br></br>
+							<table class="tg">
+								<thead>
+									<tr>
+										<th class="tg-v1h3">Vacía</th>
+										<th class="tg-v1h3">En proceso</th>
+										<th class="tg-v1h3">En mantenimiento</th>
+										<th class="tg-v1h3">Fuera de servicio</th>
+										<th class="tg-v1h3">Otro</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="tg-ru83"></td>
+										<td class="tg-rdbi"></td>
+										<td class="tg-0bpi"></td>
+										<td class="tg-uwrt"></td>
+										<td class="tg-3s8n"></td>
+									</tr>
+								</tbody>
+							</table>
+
 							<p:dataTable id="tblLavadoras" styleClass="tabla fuente"
 								var="item" sortMode="multiple" scrollHeight="750"
 								scrollWidth="60%" widgetVar="wbtblLavadoras"
@@ -75,12 +97,12 @@
 								liveScroll="true" rowHover="true" paginatorAlwaysVisible="true"
 								scrollable="true"
 								currentPageReportTemplate="Total: #{lavadorasBean.listarLavadoras.size()}"
-								rowStyleClass="#{item.estado=='0' ? 'disponible' :null} #{item.estado=='1' ? 'ocupada' :null} #{item.estado=='2' ? 'mantenimiento' :null} #{item.estado=='3' ? 'sinuso' :null}"
+								rowStyleClass="#{item.estado=='0' ? 'disponible' :null} #{item.estado=='1' ? 'ocupada' :null} #{item.estado=='2' ? 'mantenimiento' :null} #{item.estado=='3' ? 'sinuso' :null} #{item.estado=='4' ? 'otro' :null}"
 								value="#{lavadorasBean.listarLavadoras}"
 								emptyMessage="NO HAY REGISTROS">
 
-								<p:column headerText="Acciones" width="3rem"
-									exportable="false" style="text-align: center">
+								<p:column headerText="Acciones" width="3rem" exportable="false"
+									style="text-align: center">
 									<p:commandButton id="ed" icon="pi pi-fw pi-pencil"
 										onclick="PF('dlgEditar').show()" update="frmEditar:pnlEditar"
 										styleClass="ui-button-warning" process="@this"
@@ -141,7 +163,7 @@
 								<p:column headerText="Etapa" width="5rem">
 									<h:outputText value="#{item.etapa}" />
 								</p:column>
-								
+
 								<p:column headerText="No. Operación" width="3rem">
 									<h:outputText value="#{item.operacion}" />
 								</p:column>
@@ -187,19 +209,18 @@
 						<p:message for="capacidad" />
 
 						<p:outputLabel for="estado" value="Estatus Operativo" />
-						
-						<p:selectOneMenu id="estado"
-												style="font-size: .6rem; width:6rem"
-												value="#{lavadorasBean.lavadorasEditar.estado}">
-												<f:selectItem itemLabel="Selecciona" itemValue="" />
-												<f:selectItem itemLabel="Vacía" itemValue="0" />
-												<f:selectItem itemLabel="En proceso" itemValue="1" />
-												<f:selectItem itemLabel="En Mantenimiento" itemValue="2" />
-												<f:selectItem itemLabel="Fuera de servicio" itemValue="3" />
-												<f:selectItem itemLabel="Otro" itemValue="4" />
 
-											</p:selectOneMenu>
-							<p:message for="estado" />
+						<p:selectOneMenu id="estado" style="font-size: .6rem; width:6rem"
+							value="#{lavadorasBean.lavadorasEditar.estado}">
+							<f:selectItem itemLabel="Selecciona" itemValue="" />
+							<f:selectItem itemLabel="Vacía" itemValue="0" />
+							<f:selectItem itemLabel="En proceso" itemValue="1" />
+							<f:selectItem itemLabel="En Mantenimiento" itemValue="2" />
+							<f:selectItem itemLabel="Fuera de servicio" itemValue="3" />
+							<f:selectItem itemLabel="Otro" itemValue="4" />
+
+						</p:selectOneMenu>
+						<p:message for="estado" />
 						<p:message for="estado" />
 
 						<p:outputLabel for="etapa" value="Etapa" />

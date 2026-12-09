@@ -484,4 +484,23 @@ public class EtapasDaoImpl extends Conexion implements IEtapasDao {
 		return etapas;
 	}
 
+	@Override
+	public void actualizarEstatusPregunta(String etapa, int preparacion, int estado) {
+		try {
+			ConectarSysProd();
+			String sql = "UPDATE ETAPAS SET ESTADO = ? WHERE ID_PREPARACION = ? AND ETAPA = ?";
+			PreparedStatement ps = getCnSysProd().prepareStatement(sql);
+			ps.setInt(1, estado);
+			ps.setInt(2, preparacion);
+			ps.setString(3, etapa);
+
+			ps.executeUpdate();
+			CerrarSysProd();
+		} catch (SQLException ex) {
+			LOGGER.error("ERROR AL ACTUALIZAR LA ETAPA: " + ex);
+		}
+
+		
+	}
+
 }

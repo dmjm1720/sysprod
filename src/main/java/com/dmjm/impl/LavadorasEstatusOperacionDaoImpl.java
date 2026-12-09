@@ -24,7 +24,7 @@ public class LavadorasEstatusOperacionDaoImpl extends Conexion implements ILavad
 	@Override
 	public List<LavadorasEstatusOperacion> listarLavadorasEstatusOperacion() {
 		try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-			return session.createQuery("FROM LavadorasEstatusOperacion", LavadorasEstatusOperacion.class).list();
+			return session.createQuery("FROM LavadorasEstatusOperacion ORDER BY idLavadorasStatus DESC", LavadorasEstatusOperacion.class).list();
 		}
 	}
 

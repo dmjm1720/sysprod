@@ -27,5 +27,35 @@
 		<property name="operacion" type="java.lang.Integer">
 			<column name="OPERACION" />
 		</property>
+		<property name="material" type="string">
+			<column name="MATERIAL" length="50" />
+		</property>
+		<property name="factura" type="string">
+			<column name="FACTURA" length="50" />
+		</property>
+		<property name="proveedor" type="string">
+			<column name="PROVEEDOR" length="50" />
+		</property>
+		<property name="fechaInicial" type="date">
+			<column name="FECHA_INICIAL" length="10" />
+		</property>
+		<property name="horaInicial" type="time">
+			<column name="HORA_INICIAL" length="16" />
+		</property>
+		<property name="kgCargados" type="java.lang.Integer">
+			<column name="KG_CARGADOS" />
+		</property>
+		<property name="tiempoPreparacion" type="time">
+			<column name="TIEMPO_PREPARACION" length="16" />
+		</property>
+		<property name="tiempoRestante" type="time">
+			<column name="TIEMPO_RESTANTE" length="16" />
+		</property>
+		<property name="fechaFinal" type="date">
+			<column name="FECHA_FINAL" length="10" />
+		</property>
+		<property name="horaFinal" type="time">
+			<column name="HORA_FINAL" length="16" />
+		</property>
 	</class>
 </hibernate-mapping>

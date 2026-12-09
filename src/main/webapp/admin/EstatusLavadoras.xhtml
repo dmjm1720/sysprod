@@ -36,6 +36,27 @@
 						<p:tab title="ESTATUS ACTUAL LAVADORAS EN OPERACIÓN"
 							titleStyle="font-size: .8rem; background-color: #0D47A1; color: #F5F5F5">
 
+							<table class="tg">
+								<thead>
+									<tr>
+										<th  class="tg-v1h3">Vacía</th>
+										<th class="tg-v1h3">En proceso</th>
+										<th class="tg-v1h3">En mantenimiento</th>
+										<th class="tg-v1h3">Fuera de servicio</th>
+										<th class="tg-v1h3">Otro</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="tg-ru83"></td>
+										<td class="tg-rdbi"></td>
+										<td class="tg-0bpi"></td>
+										<td class="tg-uwrt"></td>
+										<td class="tg-3s8n"></td>
+									</tr>
+								</tbody>
+							</table>
+
 							<p:dataTable id="tblUsuarios" styleClass="tabla fuente"
 								var="item" sortMode="multiple" scrollHeight="650"
 								scrollWidth="90%"
@@ -49,10 +70,10 @@
 								<p:columnGroup type="header">
 
 									<p:row>
-								
-										<p:column filterBy="#{item.operacion}" rowspan="8" colspan="2" headerText="OPERACIÓN"
-											styleClass="datosEstatus" />
-											
+
+										<p:column filterBy="#{item.operacion}" rowspan="8" colspan="2"
+											headerText="OPERACIÓN" styleClass="datosEstatus" />
+
 									</p:row>
 
 
@@ -89,158 +110,224 @@
 										<p:column headerText="15" styleClass="datosEstatus" />
 										<p:column headerText="16" styleClass="datosEstatus" />
 									</p:row>
+									<p:row>
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('26').estado eq 0 ? '#178236' : lavBean.estadoDe('26').estado eq 1 ? '#FDD835' : lavBean.estadoDe('26').estado eq 2 ? '#155DFC' : lavBean.estadoDe('26').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
 
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('27').estado eq 0 ? '#178236' : lavBean.estadoDe('27').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('27').estado eq 2 ? '#155DFC' : lavBean.estadoDe('27').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('28').estado eq 0 ? '#178236' : lavBean.estadoDe('28').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('28').estado eq 2 ? '#155DFC' : lavBean.estadoDe('28').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('29').estado eq 0 ? '#178236' : lavBean.estadoDe('29').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('29').estado eq 2 ? '#155DFC' : lavBean.estadoDe('29').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('30').estado eq 0 ? '#178236' : lavBean.estadoDe('30').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('30').estado eq 2 ? '#155DFC' : lavBean.estadoDe('30').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('31').estado eq 0 ? '#178236' : lavBean.estadoDe('31').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('31').estado eq 2 ? '#155DFC' : lavBean.estadoDe('31').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('32').estado eq 0 ? '#178236' : lavBean.estadoDe('32').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('32').estado eq 2 ? '#155DFC' : lavBean.estadoDe('32').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('33').estado eq 0 ? '#178236' : lavBean.estadoDe('33').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('33').estado eq 2 ? '#155DFC' : lavBean.estadoDe('33').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('34').estado eq 0 ? '#178236' : lavBean.estadoDe('34').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('34').estado eq 2 ? '#155DFC' : lavBean.estadoDe('34').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('35').estado eq 0 ? '#178236' : lavBean.estadoDe('35').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('35').estado eq 2 ? '#155DFC' : lavBean.estadoDe('35').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('36').estado eq 0 ? '#178236' : lavBean.estadoDe('36').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('36').estado eq 2 ? '#155DFC' : lavBean.estadoDe('36').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('37').estado eq 0 ? '#178236' : lavBean.estadoDe('37').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('37').estado eq 2 ? '#155DFC' : lavBean.estadoDe('37').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('4').estado eq 0 ? '#178236' : lavBean.estadoDe('4').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('4').estado eq 2 ? '#155DFC' : lavBean.estadoDe('4').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('5').estado eq 0 ? '#178236' : lavBean.estadoDe('5').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('5').estado eq 2 ? '#155DFC' : lavBean.estadoDe('5').estado eq 3 ? '#FF692A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('6').estado eq 0 ? '#178236' : lavBean.estadoDe('6').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('6').estado eq 2 ? '#155DFC' : lavBean.estadoDe('6').estado eq 3 ? '#FF692A' : '#757575'}; font-size:2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('7').estado eq 0 ? '#178236' : lavBean.estadoDe('7').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('7').estado eq 2 ? '#155DFC' : lavBean.estadoDe('7').estado eq 3 ? '#FF792A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('10').estado eq 0 ? '#178236' : lavBean.estadoDe('10').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('10').estado eq 2 ? '#155DFC' : lavBean.estadoDe('10').estado eq 3 ? '#FF1092A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('11').estado eq 0 ? '#178236' : lavBean.estadoDe('11').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('11').estado eq 2 ? '#155DFC' : lavBean.estadoDe('11').estado eq 3 ? '#FF1192A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('12').estado eq 0 ? '#178236' : lavBean.estadoDe('12').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('12').estado eq 2 ? '#155DFC' : lavBean.estadoDe('12').estado eq 3 ? '#FF1292A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('13').estado eq 0 ? '#178236' : lavBean.estadoDe('13').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('13').estado eq 2 ? '#155DFC' : lavBean.estadoDe('13').estado eq 3 ? '#FF1392A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('14').estado eq 0 ? '#178236' : lavBean.estadoDe('14').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('14').estado eq 2 ? '#155DFC' : lavBean.estadoDe('14').estado eq 3 ? '#FF1492A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('15').estado eq 0 ? '#178236' : lavBean.estadoDe('15').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('15').estado eq 2 ? '#155DFC' : lavBean.estadoDe('15').estado eq 3 ? '#FF1592A' : '#757575'}; font-size: 2.5rem" />
+
+										<p:column headerText="●"
+											style="color: #{lavBean.estadoDe('16').estado eq 0 ? '#178236' : lavBean.estadoDe('16').estado eq 1 ? '#FFEB3B' : lavBean.estadoDe('16').estado eq 2 ? '#155DFC' : lavBean.estadoDe('16').estado eq 3 ? '#FF1692A' : '#757575'}; font-size: 2.5rem" />
+									</p:row>
 								</p:columnGroup>
 
-								<p:column colspan="2" headerText="Operación" width="10rem" 
+								<p:column colspan="2" headerText="Operación" width="10rem"
 									style="text-align: center; font-weight: bold">
-									<h:outputText value="#{item.operacion}" style="color: #1B4F72;  font-size: 1rem" />
+									<h:outputText value="#{item.operacion}"
+										style="color: #1B4F72;  font-size: 1rem" />
 								</p:column>
 
 								<p:column headerText="26" width="5rem"
 									style="text-align: center" filterBy="#{item.operacion}">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande26.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande26 eq true}"
+										style="width:20px; height:20px" />
 
 								</p:column>
-								<p:column headerText="27" width="5rem" 
+								<p:column headerText="27" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande27.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande27 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="28" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande28.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande28 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="29" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande29.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande29 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="30" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande30.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande30 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="31" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande31.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande31 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="32" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande32.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande32 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="33" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande33.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande33 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="34" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande34.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande34 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="35" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande35.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande35 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="36" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande36.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande36 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="37" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraGrande36.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraGrande37 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
-								
-								
-								<p:column headerText="4" width="5rem"
-									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.tambor4.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+
+
+								<p:column headerText="4" width="5rem" style="text-align: center">
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.tambor4 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
-								<p:column headerText="5" width="5rem"
-									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.tambor7.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+								<p:column headerText="5" width="5rem" style="text-align: center">
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.tambor5 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
-								<p:column headerText="6" width="5rem"
-									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.tambor6.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+								<p:column headerText="6" width="5rem" style="text-align: center">
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.tambor6 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
-								<p:column headerText="7" width="5rem"
-									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.tambor7.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+								<p:column headerText="7" width="5rem" style="text-align: center">
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.tambor7 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
-								
-								
+
+
 								<p:column headerText="10" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraChica10.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraChica10 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="11" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraChica11.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraChica11 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="12" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraChica12.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraChica12 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="13" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraChica13.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraChica13 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="14" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraChica14.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraChica14 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="15" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraChica15.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraChica15 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
 								<p:column headerText="16" width="5rem"
 									style="text-align: center">
-									<p:graphicImage
-										value="/resources/img/#{item.lavadoraChica16.equals(true) ? 'rojo.png' : 'verde.png'}"
-										style="width: 20px; height: 20px;" />
+									<p:graphicImage library="img" name="rojo.png"
+										rendered="#{item.lavadoraChica16 eq true}"
+										style="width:20px; height:20px" />
 								</p:column>
-								
+
 							</p:dataTable>
 
 						</p:tab>

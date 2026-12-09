@@ -40,4 +40,5 @@ public interface ILavadorasDao {
 	List<Lavadoras> listarLavodorasPorOperacion(int operacion);
 	
 	List<String> listaDeOperaciones(Integer operacion) throws SQLException;
+	
 }

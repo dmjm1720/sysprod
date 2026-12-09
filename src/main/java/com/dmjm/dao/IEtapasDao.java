@@ -45,4 +45,6 @@ public interface IEtapasDao {
 	void actualizarCantidad(int nuevaCantidad, int idEtapa);
 	
 	Etapas cantidadTraspasoEncimado(int lavadora);
+	
+	void actualizarEstatusPregunta(String etapa, int preparacion, int estado);
 }

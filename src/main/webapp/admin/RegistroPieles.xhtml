@@ -1145,6 +1145,17 @@
 							actionListener="#{preparacionBean.actualizarEtapa(preparacionBean.etapas.lavadora)}"
 							update="frmPrincipal:msgs, frmPrincipal:acco:tblA, frmPrincipal:acco:tblB, frmPrincipal:acco:tblLavadorasw, frmPrincipal:acco:tblPre, frmPrincipal:accoE2:tblPre, frmPrincipal:accoE3:tblPre"
 							oncomplete="PF('dlgEditar').hide()" />
+
+						<p:remoteCommand name="pasarALavadasFinales"
+							action="#{preparacionBean.pasarALavadasFinales}" process="@this" />
+
+						<p:remoteCommand
+							name="pasarAProcesoEnzimatico"
+							action="#{preparacionBean.pasarAProcesoEnzimatico}"
+							process="@this" />
+
+						<p:remoteCommand name="pasarASegundaEtapa"
+							action="#{preparacionBean.pasarASegundaEtapa}" process="@this" />
 					</div>
 
 				</p:dialog>

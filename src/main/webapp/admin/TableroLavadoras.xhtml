@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+
+</h:head>
+<h:body>
+	<ui:composition template="/template/Template.xhtml">
+
+		<ui:define name="content">
+
+			<!--Formulario principal-->
+
+			<p:accordionPanel>
+				<p:tab title="TABLERO DE ESTATUS DE LAVADORAS / TAMBORES"
+					titleStyle="font-size: .8rem; background-color: #0D47A1; color: #F5F5F5">
+					<h:form id="formTablero">
+						<div class="barra-filtros">
+							<div class="filtro-grupo">
+								<p:outputLabel for="filtro" value="Buscar lavadora" style="font-size: .7rem" />
+								<i class="pi pi-search"></i> <span
+									class="ui-input-icon-left filtro-busqueda"> <p:inputText
+										id="filtro" value="#{tableroBean.filtro}" autocomplete="off"
+										placeholder="Por número">
+										<p:ajax event="keyup" process="@this"
+											update="formTablero, formTablero:formTarjetas " />
+									</p:inputText>
+								</span>
+							</div>
+
+							<div class="filtro-grupo">
+								<p:outputLabel for="filtroNombre"
+									value="Filtrar por tipo de lavadora" style="font-size: .7rem" />
+								<i class="pi pi-search"></i>
+								<p:selectOneMenu id="filtroNombre"
+									value="#{tableroBean.nombreSeleccionado}">
+									<f:selectItem itemLabel="Todas" itemValue="" />
+									<f:selectItem itemLabel="Lavadora grande"
+										itemValue="LAVADORA GRANDE" />
+									<f:selectItem itemLabel="Lavadora chica"
+										itemValue="LAVADORA CHICA" />
+									<f:selectItem itemLabel="Tambor" itemValue="TAMBOR" />
+
+									<p:ajax process="@this"
+										update="formTablero, formTablero:filtroNombre" />
+								</p:selectOneMenu>
+							</div>
+						</div>
+						<br></br>
+						<br></br>
+						<h:form id="formTarjetas">
+							<div id="tarjetas" class="tablero">
+								<ui:repeat value="#{tableroBean.lavadorasFiltradas}"
+									var="lavadora">
+									<section
+										class="tarjeta #{tableroBean.obtenerEstadoCss(lavadora.estado)}">
+									<header class="tarjeta-header"> <strong>#{lavadora.nombre} NO. #{lavadora.descripcion}</strong>
+									<span>#{tableroBean.obtenerEstadoTexto(lavadora.estado)}</span>
+									</header>
+
+									<div class="tarjeta-body">
+										<div>
+											<b>Preparación:</b> #{lavadora.etapa}
+										</div>
+										<div>
+											<b>Operación:</b> #{lavadora.operacion}
+										</div>
+										<div>
+											<b>Material:</b> #{lavadora.material}
+										</div>
+										<div>
+											<b>Factura:</b> #{lavadora.factura}
+										</div>
+										<div>
+											<b>Proveedor:</b> #{lavadora.proveedor}
+										</div>
+										<div class="cargados">
+											<b>Kg cargados:</b> #{lavadora.kgCargados} /
+											#{lavadora.capacidadKilos} kg
+										</div>
+										<div>
+											<b>Tiempo de preparación:</b> #{lavadora.tiempoPreparacion}
+										</div>
+										<div>
+											<b>Tiempo restante:</b> #{lavadora.tiempoRestante}
+										</div>
+									</div>
+									</section>
+								</ui:repeat>
+							</div>
+						</h:form>
+					</h:form>
+				</p:tab>
+
+				<p:tab title="GRÁFICAS DE LAVADORAS / TAMBORES"
+					titleStyle="font-size: .8rem; background-color: #28B463; color: #F5F5F5">
+				</p:tab>
+			</p:accordionPanel>
+
+
+
+
+
+
+
+		</ui:define>
+	</ui:composition>
+</h:body>
+</html>
